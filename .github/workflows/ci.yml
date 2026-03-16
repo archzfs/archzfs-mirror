@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate shell syntax
+        run: |
+          bash -n scripts/archzfs-tier1-sync.sh
+          bash -n scripts/archzfs-tier2-sync.sh
+          bash -n tests/run-tests.sh
+
+      - name: Run test harness
+        run: bash tests/run-tests.sh

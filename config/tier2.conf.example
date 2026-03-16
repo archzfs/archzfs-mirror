@@ -1,0 +1,25 @@
+# Tier 2 mirror sync config
+
+# Local mirror root.
+MIRROR_ROOT="/srv/mirrors/archzfs"
+
+# Tier 1 rsync source (module/path must expose release directories).
+RSYNC_SOURCE="mirrors.uni-plovdiv.net::archzfs"
+
+# 1 = sync /archive, 0 = ignore /archive.
+SYNC_ARCHIVE=1
+
+# Optional lock file path.
+# LOCK_FILE="/run/archzfs-tier2.lock"
+
+# Optional custom rsync options. If unset, script defaults are used.
+# RSYNC_OPTS=(
+#   --archive
+#   --hard-links
+#   --delete-delay
+#   --delay-updates
+#   --safe-links
+#   --timeout=600
+#   --contimeout=30
+#   --human-readable
+# )

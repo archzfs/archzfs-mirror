@@ -1,0 +1,8 @@
+[Unit]
+Description=ArchZFS Tier 1 mirror sync
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/archzfs-tier1-sync /etc/archzfs-mirror/tier1.conf

@@ -1,0 +1,12 @@
+[Unit]
+Description=Run ArchZFS Tier 1 mirror sync periodically
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+AccuracySec=1min
+Persistent=true
+Unit=archzfs-tier1-sync.service
+
+[Install]
+WantedBy=timers.target
