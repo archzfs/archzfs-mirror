@@ -1,0 +1,36 @@
+# Tier 1 mirror sync config
+
+# Local mirror root. Release directories are created here.
+MIRROR_ROOT="/srv/mirrors/archzfs"
+
+# Upstream GitHub repository.
+GH_REPO="archzfs/archzfs"
+
+# 1 = discover release tags automatically via GitHub API.
+# 0 = use RELEASES list below.
+AUTO_DISCOVER_RELEASES=1
+
+# Used only when AUTO_DISCOVER_RELEASES=0.
+RELEASES=(
+  # "experimental"
+  # "testing"
+)
+
+# Release tags to skip.
+IGNORE_RELEASES=(
+  # "old-release"
+)
+
+# Historic archive root. Removed package files are moved to
+# ARCHIVE_ROOT/<release>/ instead of being deleted.
+ARCHIVE_ROOT="/srv/mirrors/archzfs/archive"
+
+# Extra options passed to: gh release download ...
+GH_DOWNLOAD_OPTS=(
+  # "--clobber"
+)
+
+# Optional overrides.
+# LOCK_FILE="/run/archzfs-tier1.lock"
+# STATE_FILE="/var/lib/archzfs-mirror/tier1-managed-releases"
+# WORK_DIR="/var/tmp/archzfs-tier1"
